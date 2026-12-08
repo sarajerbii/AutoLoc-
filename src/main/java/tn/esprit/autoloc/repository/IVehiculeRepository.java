@@ -8,7 +8,6 @@ import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.domain.enums.CategorieVehicule;
 import tn.esprit.autoloc.domain.enums.StatutVehicule;
 
-//import java.awt.print.Pageable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
@@ -54,13 +53,9 @@ public interface IVehiculeRepository extends JpaRepository<Vehicule, Long> {
             @Param("dateFin") LocalDate dateFin);
 
     @Query("""
-        SELECT v FROM Vehicule v
-        WHERE v.statut <> tn.esprit.autoloc.domain.enums.StatutVehicule.DISPONIBLE
-          AND EXISTS (
-              SELECT r FROM Reservation r
-              WHERE r.vehicule = v
-                AND r.statut = tn.esprit.autoloc.domain.enums.StatutReservation.CONFIRMEE
-                AND r.dateFin <= :aujourdhui)
+        SELECT DISTINCT v FROM Vehicule v JOIN v.reservations r
+        WHERE r.dateFin < :date
+          AND r.statut = tn.esprit.autoloc.domain.enums.StatutReservation.CONFIRMEE
         """)
-    List<Vehicule> trouverVehiculesAReleaser(@Param("aujourdhui") LocalDate aujourdhui);
+    List<Vehicule> trouverVehiculesAReleaser(@Param("date") LocalDate date);
 }
