@@ -9,6 +9,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import tn.esprit.autoloc.domain.enums.ModePaiement;
 
 @Getter
 @Setter
@@ -26,4 +27,5 @@ public class ContratDTO {
 
     private boolean valide;
     private Long reservationId;
+    private ModePaiement modePaiement;
 }

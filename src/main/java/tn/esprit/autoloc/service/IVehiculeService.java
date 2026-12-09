@@ -23,4 +23,8 @@ public interface IVehiculeService {
 
     List<VehiculeDTO> rechercherDisponibles(String ville, CategorieVehicule categorie,
                                             LocalDate dateDebut, LocalDate dateFin);
+
+    List<VehiculeDTO> findByAgenceVilleAndCategorie(String ville, CategorieVehicule categorie);
+
+    List<VehiculeDTO> trouverVehiculesAReleaser(LocalDate date);
 }

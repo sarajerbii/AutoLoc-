@@ -95,4 +95,19 @@ public class VehiculeController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
         return vehiculeService.rechercherDisponibles(ville, categorie, dateDebut, dateFin);
     }
+
+    @Operation(summary = "Véhicules par ville et catégorie")
+    @GetMapping("/recherche")
+    public List<VehiculeDTO> findByVilleAndCategorie(
+            @RequestParam String ville,
+            @RequestParam CategorieVehicule categorie) {
+        return vehiculeService.findByAgenceVilleAndCategorie(ville, categorie);
+    }
+
+    @Operation(summary = "Véhicules à libérer (réservation confirmée expirée)")
+    @GetMapping("/a-releaser")
+    public List<VehiculeDTO> trouverVehiculesAReleaser(
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return vehiculeService.trouverVehiculesAReleaser(date != null ? date : LocalDate.now());
+    }
 }

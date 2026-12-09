@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.domain.Paiement;
 import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.domain.enums.ModePaiement;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IContratRepository;
 import tn.esprit.autoloc.repository.IReservationRepository;
@@ -36,7 +37,17 @@ public class ContratServiceImpl implements IContratService {
         verifierMontant(dto);
         Contrat contrat = contratMapper.toEntity(dto);
         contrat.setReservation(trouverReservation(dto.getReservationId()));
-        return contratMapper.toDto(contratRepository.save(contrat));
+
+        Paiement paiement = new Paiement();
+        paiement.setMontant(contrat.getMontantTotal());
+        paiement.setDatePaiement(contrat.getDateSignature() != null ? contrat.getDateSignature() : LocalDate.now());
+        paiement.setModePaiement(dto.getModePaiement() != null ? dto.getModePaiement() : ModePaiement.CARTE);
+        paiement.setContrat(contrat);
+        contrat.getPaiements().add(paiement);
+
+        ContratDTO savedDto = contratMapper.toDto(contratRepository.save(contrat));
+        savedDto.setModePaiement(paiement.getModePaiement());
+        return savedDto;
     }
 
     @Override

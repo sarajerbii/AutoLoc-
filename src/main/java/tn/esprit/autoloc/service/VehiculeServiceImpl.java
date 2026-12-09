@@ -139,4 +139,18 @@ public class VehiculeServiceImpl implements IVehiculeService {
                 .stream().map(vehiculeMapper::toDto).toList();
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> findByAgenceVilleAndCategorie(String ville, CategorieVehicule categorie) {
+        return vehiculeRepository.findByAgence_VilleAndCategorie(ville, categorie)
+                .stream().map(vehiculeMapper::toDto).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> trouverVehiculesAReleaser(LocalDate date) {
+        return vehiculeRepository.trouverVehiculesAReleaser(date)
+                .stream().map(vehiculeMapper::toDto).toList();
+    }
+
 }

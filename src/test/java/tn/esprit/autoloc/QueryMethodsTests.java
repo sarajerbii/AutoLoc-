@@ -123,4 +123,10 @@ class QueryMethodsTests {
         assertTrue(contratRepository.trouverContratsAEcheanceProche(
                 LocalDate.of(2027, 6, 1), LocalDate.of(2027, 6, 10)).isEmpty());
     }
+
+    @Test
+    void testVehiculesAReleaser() {
+        assertFalse(vehiculeRepository.trouverVehiculesAReleaser(LocalDate.of(2026, 12, 6)).isEmpty());
+        assertTrue(vehiculeRepository.trouverVehiculesAReleaser(LocalDate.of(2026, 12, 5)).isEmpty());
+    }
 }
